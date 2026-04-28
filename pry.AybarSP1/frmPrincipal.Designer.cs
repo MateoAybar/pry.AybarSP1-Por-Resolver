@@ -30,22 +30,22 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmPrincipal));
             this.grpEspecialidades = new System.Windows.Forms.GroupBox();
-            this.txtCodigoE = new System.Windows.Forms.TextBox();
-            this.lblCodigoE = new System.Windows.Forms.Label();
-            this.btnAgregar = new System.Windows.Forms.Button();
+            this.txtNombreE = new System.Windows.Forms.TextBox();
             this.lblNombreE = new System.Windows.Forms.Label();
-            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.btnAgregar = new System.Windows.Forms.Button();
+            this.lblCodigoE = new System.Windows.Forms.Label();
+            this.txtCodigoE = new System.Windows.Forms.TextBox();
             this.grbMedico = new System.Windows.Forms.GroupBox();
-            this.btnAgregarM = new System.Windows.Forms.Button();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.lblMatricula = new System.Windows.Forms.Label();
-            this.lblNombreM = new System.Windows.Forms.Label();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.lblEspecialdad = new System.Windows.Forms.Label();
+            this.comboBox1 = new System.Windows.Forms.ComboBox();
+            this.lblNombreM = new System.Windows.Forms.Label();
+            this.lblMatricula = new System.Windows.Forms.Label();
+            this.txtNombreM = new System.Windows.Forms.TextBox();
+            this.txtMatricula = new System.Windows.Forms.TextBox();
+            this.btnAgregarM = new System.Windows.Forms.Button();
             this.grbConsulta = new System.Windows.Forms.GroupBox();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.comboBox2 = new System.Windows.Forms.ComboBox();
             this.grpEspecialidades.SuspendLayout();
             this.grbMedico.SuspendLayout();
             this.grbConsulta.SuspendLayout();
@@ -54,7 +54,7 @@
             // 
             // grpEspecialidades
             // 
-            this.grpEspecialidades.Controls.Add(this.textBox2);
+            this.grpEspecialidades.Controls.Add(this.txtNombreE);
             this.grpEspecialidades.Controls.Add(this.lblNombreE);
             this.grpEspecialidades.Controls.Add(this.btnAgregar);
             this.grpEspecialidades.Controls.Add(this.lblCodigoE);
@@ -66,30 +66,12 @@
             this.grpEspecialidades.TabStop = false;
             this.grpEspecialidades.Text = "Especialidades";
             // 
-            // txtCodigoE
+            // txtNombreE
             // 
-            this.txtCodigoE.Location = new System.Drawing.Point(128, 39);
-            this.txtCodigoE.Name = "txtCodigoE";
-            this.txtCodigoE.Size = new System.Drawing.Size(189, 20);
-            this.txtCodigoE.TabIndex = 0;
-            // 
-            // lblCodigoE
-            // 
-            this.lblCodigoE.AutoSize = true;
-            this.lblCodigoE.Location = new System.Drawing.Point(19, 46);
-            this.lblCodigoE.Name = "lblCodigoE";
-            this.lblCodigoE.Size = new System.Drawing.Size(103, 13);
-            this.lblCodigoE.TabIndex = 1;
-            this.lblCodigoE.Text = "Codigo Especialidad";
-            // 
-            // btnAgregar
-            // 
-            this.btnAgregar.Location = new System.Drawing.Point(69, 151);
-            this.btnAgregar.Name = "btnAgregar";
-            this.btnAgregar.Size = new System.Drawing.Size(189, 36);
-            this.btnAgregar.TabIndex = 2;
-            this.btnAgregar.Text = "Agregar Especialidad";
-            this.btnAgregar.UseVisualStyleBackColor = true;
+            this.txtNombreE.Location = new System.Drawing.Point(128, 88);
+            this.txtNombreE.Name = "txtNombreE";
+            this.txtNombreE.Size = new System.Drawing.Size(189, 20);
+            this.txtNombreE.TabIndex = 4;
             // 
             // lblNombreE
             // 
@@ -100,12 +82,30 @@
             this.lblNombreE.TabIndex = 3;
             this.lblNombreE.Text = "Nombre Especialidad";
             // 
-            // textBox2
+            // btnAgregar
             // 
-            this.textBox2.Location = new System.Drawing.Point(128, 88);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(189, 20);
-            this.textBox2.TabIndex = 4;
+            this.btnAgregar.Location = new System.Drawing.Point(69, 151);
+            this.btnAgregar.Name = "btnAgregar";
+            this.btnAgregar.Size = new System.Drawing.Size(189, 36);
+            this.btnAgregar.TabIndex = 2;
+            this.btnAgregar.Text = "Agregar Especialidad";
+            this.btnAgregar.UseVisualStyleBackColor = true;
+            // 
+            // lblCodigoE
+            // 
+            this.lblCodigoE.AutoSize = true;
+            this.lblCodigoE.Location = new System.Drawing.Point(19, 46);
+            this.lblCodigoE.Name = "lblCodigoE";
+            this.lblCodigoE.Size = new System.Drawing.Size(103, 13);
+            this.lblCodigoE.TabIndex = 1;
+            this.lblCodigoE.Text = "Codigo Especialidad";
+            // 
+            // txtCodigoE
+            // 
+            this.txtCodigoE.Location = new System.Drawing.Point(128, 39);
+            this.txtCodigoE.Name = "txtCodigoE";
+            this.txtCodigoE.Size = new System.Drawing.Size(189, 20);
+            this.txtCodigoE.TabIndex = 0;
             // 
             // grbMedico
             // 
@@ -113,8 +113,8 @@
             this.grbMedico.Controls.Add(this.comboBox1);
             this.grbMedico.Controls.Add(this.lblNombreM);
             this.grbMedico.Controls.Add(this.lblMatricula);
-            this.grbMedico.Controls.Add(this.textBox3);
-            this.grbMedico.Controls.Add(this.textBox1);
+            this.grbMedico.Controls.Add(this.txtNombreM);
+            this.grbMedico.Controls.Add(this.txtMatricula);
             this.grbMedico.Controls.Add(this.btnAgregarM);
             this.grbMedico.Location = new System.Drawing.Point(24, 230);
             this.grbMedico.Name = "grbMedico";
@@ -123,37 +123,22 @@
             this.grbMedico.TabStop = false;
             this.grbMedico.Text = "Medico";
             // 
-            // btnAgregarM
+            // lblEspecialdad
             // 
-            this.btnAgregarM.Location = new System.Drawing.Point(75, 151);
-            this.btnAgregarM.Name = "btnAgregarM";
-            this.btnAgregarM.Size = new System.Drawing.Size(189, 36);
-            this.btnAgregarM.TabIndex = 5;
-            this.btnAgregarM.Text = "Agregar Meidco\r\n";
-            this.btnAgregarM.UseVisualStyleBackColor = true;
+            this.lblEspecialdad.AutoSize = true;
+            this.lblEspecialdad.Location = new System.Drawing.Point(6, 113);
+            this.lblEspecialdad.Name = "lblEspecialdad";
+            this.lblEspecialdad.Size = new System.Drawing.Size(73, 39);
+            this.lblEspecialdad.TabIndex = 8;
+            this.lblEspecialdad.Text = "Especialidad :\r\n\r\n\r\n";
             // 
-            // textBox1
+            // comboBox1
             // 
-            this.textBox1.Location = new System.Drawing.Point(81, 72);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(236, 20);
-            this.textBox1.TabIndex = 5;
-            // 
-            // textBox3
-            // 
-            this.textBox3.Location = new System.Drawing.Point(141, 36);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(176, 20);
-            this.textBox3.TabIndex = 6;
-            // 
-            // lblMatricula
-            // 
-            this.lblMatricula.AutoSize = true;
-            this.lblMatricula.Location = new System.Drawing.Point(6, 78);
-            this.lblMatricula.Name = "lblMatricula";
-            this.lblMatricula.Size = new System.Drawing.Size(56, 26);
-            this.lblMatricula.TabIndex = 5;
-            this.lblMatricula.Text = "Matricula :\r\n\r\n";
+            this.comboBox1.FormattingEnabled = true;
+            this.comboBox1.Location = new System.Drawing.Point(81, 110);
+            this.comboBox1.Name = "comboBox1";
+            this.comboBox1.Size = new System.Drawing.Size(236, 21);
+            this.comboBox1.TabIndex = 2;
             // 
             // lblNombreM
             // 
@@ -164,22 +149,39 @@
             this.lblNombreM.TabIndex = 7;
             this.lblNombreM.Text = "Nombre Del Medico :\r\n";
             // 
-            // comboBox1
+            // lblMatricula
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(81, 110);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(236, 21);
-            this.comboBox1.TabIndex = 2;
+            this.lblMatricula.AutoSize = true;
+            this.lblMatricula.Location = new System.Drawing.Point(6, 78);
+            this.lblMatricula.Name = "lblMatricula";
+            this.lblMatricula.Size = new System.Drawing.Size(56, 26);
+            this.lblMatricula.TabIndex = 5;
+            this.lblMatricula.Text = "Matricula :\r\n\r\n";
             // 
-            // lblEspecialdad
+            // txtNombreM
             // 
-            this.lblEspecialdad.AutoSize = true;
-            this.lblEspecialdad.Location = new System.Drawing.Point(6, 113);
-            this.lblEspecialdad.Name = "lblEspecialdad";
-            this.lblEspecialdad.Size = new System.Drawing.Size(73, 39);
-            this.lblEspecialdad.TabIndex = 8;
-            this.lblEspecialdad.Text = "Especialidad :\r\n\r\n\r\n";
+            this.txtNombreM.Location = new System.Drawing.Point(141, 36);
+            this.txtNombreM.Name = "txtNombreM";
+            this.txtNombreM.Size = new System.Drawing.Size(176, 20);
+            this.txtNombreM.TabIndex = 6;
+            // 
+            // txtMatricula
+            // 
+            this.txtMatricula.Location = new System.Drawing.Point(81, 72);
+            this.txtMatricula.Name = "txtMatricula";
+            this.txtMatricula.Size = new System.Drawing.Size(236, 20);
+            this.txtMatricula.TabIndex = 5;
+            this.txtMatricula.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            // 
+            // btnAgregarM
+            // 
+            this.btnAgregarM.Location = new System.Drawing.Point(75, 151);
+            this.btnAgregarM.Name = "btnAgregarM";
+            this.btnAgregarM.Size = new System.Drawing.Size(189, 36);
+            this.btnAgregarM.TabIndex = 5;
+            this.btnAgregarM.Text = "Agregar Meidco\r\n";
+            this.btnAgregarM.UseVisualStyleBackColor = true;
+            this.btnAgregarM.Click += new System.EventHandler(this.btnAgregarM_Click_1);
             // 
             // grbConsulta
             // 
@@ -192,14 +194,6 @@
             this.grbConsulta.TabStop = false;
             this.grbConsulta.Text = "Consulta Por Especialidad";
             // 
-            // comboBox2
-            // 
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(46, 32);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(236, 21);
-            this.comboBox2.TabIndex = 9;
-            // 
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -207,6 +201,14 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.Size = new System.Drawing.Size(311, 311);
             this.dataGridView1.TabIndex = 10;
+            // 
+            // comboBox2
+            // 
+            this.comboBox2.FormattingEnabled = true;
+            this.comboBox2.Location = new System.Drawing.Point(46, 32);
+            this.comboBox2.Name = "comboBox2";
+            this.comboBox2.Size = new System.Drawing.Size(236, 21);
+            this.comboBox2.TabIndex = 9;
             // 
             // frmPrincipal
             // 
@@ -235,7 +237,7 @@
         #endregion
 
         private System.Windows.Forms.GroupBox grpEspecialidades;
-        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.TextBox txtNombreE;
         private System.Windows.Forms.Label lblNombreE;
         private System.Windows.Forms.Button btnAgregar;
         private System.Windows.Forms.Label lblCodigoE;
@@ -243,8 +245,8 @@
         private System.Windows.Forms.GroupBox grbMedico;
         private System.Windows.Forms.Label lblNombreM;
         private System.Windows.Forms.Label lblMatricula;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txtNombreM;
+        private System.Windows.Forms.TextBox txtMatricula;
         private System.Windows.Forms.Button btnAgregarM;
         private System.Windows.Forms.Label lblEspecialdad;
         private System.Windows.Forms.ComboBox comboBox1;

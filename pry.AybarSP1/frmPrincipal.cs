@@ -27,7 +27,7 @@ namespace pry.AybarSP1
             comboBox2.SelectedIndexChanged += ComboBox2_SelectedIndexChanged;
         }
 
-        // ==================== ESPECIALIDADES ====================
+       
 
         private void BtnAgregar_Click(object sender, EventArgs e)
         {
@@ -35,7 +35,7 @@ namespace pry.AybarSP1
                 return;
 
             int codigo = int.Parse(txtCodigoE.Text);
-            string nombre = textBox2.Text.Trim();
+            string nombre = txtNombreE.Text.Trim();
 
             // Verificar que el código no esté repetido
             if (especialidades.Any(esp => esp.Codigo == codigo))
@@ -68,10 +68,10 @@ namespace pry.AybarSP1
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(textBox2.Text))
+            if (string.IsNullOrWhiteSpace(txtNombreE.Text))
             {
                 MessageBox.Show("Debe ingresar el nombre de la especialidad.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                textBox2.Focus();
+                txtNombreE.Focus();
                 return false;
             }
 
@@ -81,19 +81,19 @@ namespace pry.AybarSP1
         private void LimpiarCamposEspecialidad()
         {
             txtCodigoE.Clear();
-            textBox2.Clear();
+            txtNombreE.Clear();
             txtCodigoE.Focus();
         }
 
-        // ==================== MÉDICOS ====================
+        
 
         private void BtnAgregarM_Click(object sender, EventArgs e)
         {
             if (!ValidarMedico())
                 return;
 
-            int matricula = int.Parse(textBox3.Text);
-            string nombre = textBox1.Text.Trim();
+            int matricula = int.Parse(txtMatricula.Text);
+            string nombre = txtNombreM.Text.Trim();
             Especialidad especialidadSeleccionada = (Especialidad)comboBox1.SelectedItem;
 
             if (especialidadSeleccionada == null)
@@ -107,7 +107,7 @@ namespace pry.AybarSP1
             if (medicos.Any(m => m.Matricula == matricula))
             {
                 MessageBox.Show("La matrícula del médico ya existe. Ingrese una matrícula diferente.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                textBox3.Focus();
+                txtMatricula.Focus();
                 return;
             }
 
@@ -119,24 +119,24 @@ namespace pry.AybarSP1
 
         private bool ValidarMedico()
         {
-            if (string.IsNullOrWhiteSpace(textBox3.Text))
+            if (string.IsNullOrWhiteSpace(txtMatricula.Text))
             {
                 MessageBox.Show("Debe ingresar la matrícula del médico.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                textBox3.Focus();
+                txtMatricula.Focus();
                 return false;
             }
 
-            if (!int.TryParse(textBox3.Text, out _))
+            if (!int.TryParse(txtMatricula.Text, out _))
             {
                 MessageBox.Show("La matrícula del médico debe ser un número.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                textBox3.Focus();
+                txtMatricula.Focus();
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(textBox1.Text))
+            if (string.IsNullOrWhiteSpace(txtNombreM.Text))
             {
                 MessageBox.Show("Debe ingresar el nombre del médico.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                textBox1.Focus();
+                txtNombreM.Focus();
                 return false;
             }
 
@@ -145,13 +145,13 @@ namespace pry.AybarSP1
 
         private void LimpiarCamposMedico()
         {
-            textBox3.Clear();
-            textBox1.Clear();
+            txtMatricula.Clear();
+            txtNombreM.Clear();
             comboBox1.SelectedIndex = -1;
-            textBox3.Focus();
+            txtMatricula.Focus();
         }
 
-        // ==================== CONSULTA ====================
+        
 
         private void ActualizarComboBoxEspecialidades()
         {
@@ -167,16 +167,43 @@ namespace pry.AybarSP1
             if (comboBox2.SelectedItem == null)
             {
                 dataGridView1.DataSource = null;
+                dataGridView1.Rows.Clear();
+                dataGridView1.Columns.Clear();
                 return;
             }
+
+            // Limpiar el DataGridView
+            dataGridView1.DataSource = null;
+            dataGridView1.Rows.Clear();
+            dataGridView1.Columns.Clear();
 
             Especialidad especialidadSeleccionada = (Especialidad)comboBox2.SelectedItem;
             var medicosPorEspecialidad = medicos
                 .Where(m => m.CodigoEspecialidad == especialidadSeleccionada.Codigo)
-                .Select(m => new { Matricula = m.Matricula, Nombre = m.Nombre })
                 .ToList();
 
-            dataGridView1.DataSource = medicosPorEspecialidad;
+            // Crear columnas manualmente
+            dataGridView1.Columns.Add("ColMatricula", "Matrícula");
+            dataGridView1.Columns.Add("ColNombre", "Nombre del Médico");
+
+            // Agregar filas con los datos
+            foreach (var medico in medicosPorEspecialidad)
+            {
+                dataGridView1.Rows.Add(medico.Matricula, medico.Nombre);
+            }
+
+            // Ajustar ancho de columnas
+            dataGridView1.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnAgregarM_Click_1(object sender, EventArgs e)
+        {
+
         }
     }
 }

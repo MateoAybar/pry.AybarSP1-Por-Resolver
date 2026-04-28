@@ -8,9 +8,7 @@ namespace pry.AybarSP1
         public string Nombre { get; set; }
         public int CodigoEspecialidad { get; set; }
 
-        public Medico()
-        {
-        }
+        
 
         public Medico(int matricula, string nombre, int codigoEspecialidad)
         {
